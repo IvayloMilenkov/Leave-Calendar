@@ -14,6 +14,31 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+/**
+ * Supabase returns the OAuth tokens as a URL fragment (`#access_token=...`), so
+ * redirectTo must not carry a fragment of its own: an href already ending in
+ * `#` produces `##access_token=...`, which Supabase cannot parse and the login
+ * silently fails. Keep the query string (e.g. `?join=<code>`) but drop the hash.
+ */
+export function oauthRedirectUrl(href: string): string {
+  const url = new URL(href);
+  url.hash = '';
+  return url.toString();
+}
+
+/**
+ * Supabase clears the tokens with `location.hash = ''`, which leaves a bare
+ * trailing `#` in the address bar. Remove it without adding a history entry.
+ */
+function stripEmptyHash(): void {
+  if (window.location.hash !== '' || !window.location.href.endsWith('#')) return;
+  window.history.replaceState(
+    window.history.state,
+    '',
+    window.location.pathname + window.location.search,
+  );
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -24,7 +49,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       setLoading(false);
+      stripEmptyHash();
     });
+
+    // Covers a bare "#" left behind by an earlier login
+    stripEmptyHash();
 
     return () => subscription.unsubscribe();
   }, []);
@@ -32,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function signInWithGoogle() {
     await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.href },
+      options: { redirectTo: oauthRedirectUrl(window.location.href) },
     });
   }
 
