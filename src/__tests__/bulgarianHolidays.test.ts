@@ -43,6 +43,33 @@ describe('getHolidays', () => {
     expect(h['2024-03-04']).toBe('Liberation Day (substitute)');
   });
 
+  it('creates a substitute Monday when a fixed holiday falls on Saturday', () => {
+    // In 2026, Christmas Day (2nd day) — Dec 26 — is a Saturday,
+    // so Monday Dec 28 is a non-working day
+    const h = getHolidays(2026);
+    expect(h['2026-12-28']).toBe('Christmas Day (substitute)');
+  });
+
+  it('never places a substitute on a weekend', () => {
+    for (let year = 2000; year <= 2099; year++) {
+      const h = getHolidays(year);
+      for (const [key, name] of Object.entries(h)) {
+        if (!name.endsWith('(substitute)')) continue;
+        const [y, m, d] = key.split('-').map(Number);
+        const dow = new Date(y, m - 1, d).getDay();
+        expect(dow === 0 || dow === 6, `${key} is a weekend`).toBe(false);
+      }
+    }
+  });
+
+  it('does not overwrite a real holiday with a substitute', () => {
+    // Dec 28, 2026 receives the substitute; the actual holidays keep their names
+    const h = getHolidays(2026);
+    expect(h['2026-12-24']).toBe('Christmas Eve');
+    expect(h['2026-12-25']).toBe('Christmas Day');
+    expect(h['2026-12-26']).toBe('Christmas Day (2nd day)');
+  });
+
   it('returns an object (not undefined) for any valid year', () => {
     expect(typeof getHolidays(2000)).toBe('object');
     expect(typeof getHolidays(2099)).toBe('object');

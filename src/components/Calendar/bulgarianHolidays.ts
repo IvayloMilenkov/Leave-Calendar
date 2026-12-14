@@ -52,12 +52,20 @@ export function getHolidays(year: number): Record<string, string> {
   result[fmt(easter)]              = 'Easter Sunday';
   result[fmt(addDays(easter,  1))] = 'Easter Monday';
 
-  // When a fixed holiday falls on Sunday, Monday is a substitute holiday
+  // When a fixed holiday falls on a weekend (Sat or Sun), the next working
+  // day becomes a substitute holiday (Bulgarian Labour Code, art. 154).
   for (const h of FIXED) {
     const date = new Date(year, h.month - 1, h.day);
-    if (date.getDay() === 0) {
-      result[fmt(addDays(date, 1))] = `${h.name} (substitute)`;
+    const dow = date.getDay();
+    if (dow !== 0 && dow !== 6) continue;
+
+    // Skip weekends, other holidays and substitutes already claimed
+    let substitute = addDays(date, 1);
+    while (substitute.getDay() === 0 || substitute.getDay() === 6 || result[fmt(substitute)]) {
+      substitute = addDays(substitute, 1);
     }
+    const baseName = h.name.replace(/\s*\(.*\)$/, '');
+    result[fmt(substitute)] = `${baseName} (substitute)`;
   }
 
   return result;

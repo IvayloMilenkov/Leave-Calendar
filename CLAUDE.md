@@ -73,7 +73,7 @@ Click cycles: none → `planned` → `approved` → none. Both local state (`dis
 - Weeks start on Monday; grid built by `buildCalendarGrid` in `calendarUtils.ts`
 
 ### Holidays (`bulgarianHolidays.ts`)
-Bulgarian public holidays hard-coded (fixed dates + Orthodox Easter via Meeus algorithm). Holidays are blocked from being toggled. Sunday holidays shift to the following Monday.
+Bulgarian public holidays hard-coded (fixed dates + Orthodox Easter via Meeus algorithm). Holidays are blocked from being toggled. When a fixed holiday falls on a weekend, the next working day (skipping weekends and other holidays) is added as a substitute.
 
 ### Team dots + tooltip
 `DayCell` renders colored dots for teammates who have leave on that day. Hover (desktop) or long-press (mobile, 500 ms) shows a `DayTooltip` portal listing who has the day booked and their status.
