@@ -67,9 +67,9 @@ Click cycles: none → `planned` → `approved` → none. Both local state (`dis
 
 ### Calendar views
 
-- **Month view** — `CalendarGrid` (mobile) or `MonthCarousel` (desktop, shows 3 months side by side)
-- **Year view** — `YearView` renders 12 `MiniMonth` components
-- Toggle between views in `CalendarNav`
+- **Month view** — single `CalendarGrid`; month changes slide directionally in `App.tsx`
+- **Year view** — `YearView` renders 12 `MiniMonth` components in a 4×3 (3×4 mobile) grid
+- Toggle between views in `CalendarNav`; view changes use an anchored zoom transition at the month tile
 - Weeks start on Monday; grid built by `buildCalendarGrid` in `calendarUtils.ts`
 
 ### Holidays (`bulgarianHolidays.ts`)
@@ -92,8 +92,9 @@ App
             ├── Header (AllowanceConfig + TeamSettings modal)
             ├── LeaveCounter
             ├── CalendarNav
-            └── MonthCarousel / CalendarGrid / YearView
-                └── DayCell → DayTooltip
+            └── CalendarGrid / YearView
+                ├── DayCell → DayTooltip
+                └── MiniMonth
 ```
 
 ## CSS

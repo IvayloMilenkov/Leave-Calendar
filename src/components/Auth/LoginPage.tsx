@@ -50,6 +50,14 @@ export function LoginPage() {
   return (
     <div className={styles.wrapper}>
       <div className={styles.card}>
+        <div className={styles.logo} aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4.5" width="18" height="16" rx="4" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M3 9.5h18" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M8 3v3M16 3v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M8.5 15l2.2 2.2 4.8-4.8" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
         <h1 className={styles.title}>Leave Calendar</h1>
         <p className={styles.subtitle}>Track and share leave days with your team.</p>
 

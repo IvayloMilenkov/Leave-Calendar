@@ -1,36 +1,54 @@
-.counter {
-  display: flex;
-  gap: 10px;
-  padding: 0.75rem 1rem 0.5rem;
+.meter {
+  padding: 0.75rem 1rem 0.6rem;
 }
 
-.pill {
-  flex: 1;
+.stats {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 6px;
-  border-radius: 12px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
 }
 
 .value {
-  font-size: 1.75rem;
+  font-size: 1.35rem;
   font-weight: 700;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
 }
 
+.used .value { color: var(--color-leave-text-dark); }
+.remaining .value { color: var(--color-remaining); }
+.over .value { color: var(--color-over); }
+
 .label {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-top: 5px;
   color: var(--color-text-muted);
 }
 
-.neutral .value { color: var(--color-text); }
-.used .value    { color: var(--color-leave-text-dark); }
-.remaining .value { color: var(--color-remaining); }
-.over .value    { color: var(--color-over); }
+.track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 350ms var(--ease-out), background var(--dur-fast) ease;
+}
+
+.fillOver {
+  background: var(--color-over);
+}

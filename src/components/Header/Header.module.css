@@ -2,16 +2,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem 1rem 1rem;
+  padding: 1.1rem 1rem 0.9rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .title {
-  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
   font-weight: 800;
   margin: 0;
   color: var(--color-text);
   letter-spacing: -0.01em;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  flex-shrink: 0;
 }
 
 .right {
@@ -32,10 +47,13 @@
   font-weight: 600;
   padding: 0.3rem 0.65rem;
   cursor: pointer;
-  transition: background 0.12s;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
-.teamBtn:hover { background: var(--color-hover); }
+.teamBtn:hover {
+  background: var(--color-hover);
+  border-color: var(--color-text-muted);
+}
 
 .teamName {
   max-width: 120px;

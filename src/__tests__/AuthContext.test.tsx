@@ -8,8 +8,17 @@ interface OAuthArgs {
   options: { redirectTo: string };
 }
 
-const { signInWithOAuthMock, onAuthStateChangeMock } = vi.hoisted(() => ({
+interface SignUpArgs {
+  email: string;
+  password: string;
+  options: { emailRedirectTo: string };
+}
+
+const { signInWithOAuthMock, signUpMock, onAuthStateChangeMock } = vi.hoisted(() => ({
   signInWithOAuthMock: vi.fn<(args: OAuthArgs) => Promise<{ data: unknown; error: unknown }>>(
+    () => Promise.resolve({ data: {}, error: null }),
+  ),
+  signUpMock: vi.fn<(args: SignUpArgs) => Promise<{ data: unknown; error: unknown }>>(
     () => Promise.resolve({ data: {}, error: null }),
   ),
   onAuthStateChangeMock: vi.fn(),
@@ -19,6 +28,7 @@ vi.mock('../lib/supabase', () => ({
   supabase: {
     auth: {
       signInWithOAuth: signInWithOAuthMock,
+      signUp: signUpMock,
       onAuthStateChange: onAuthStateChangeMock,
     },
   },
@@ -70,6 +80,20 @@ describe('AuthProvider', () => {
     const { options } = signInWithOAuthMock.mock.calls[0][0];
     expect(options.redirectTo).not.toContain('#');
     expect(options.redirectTo).toBe(`${window.location.origin}/Leave-Calendar/`);
+  });
+
+  it('keeps the invite query string in the email sign-up confirmation redirect', async () => {
+    setUrl('/Leave-Calendar/?join=abc123');
+    signUpMock.mockClear();
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    await act(async () => {
+      await result.current.signUpWithEmail('a@b.com', 'secret1');
+    });
+
+    expect(signUpMock.mock.calls[0][0].options.emailRedirectTo)
+      .toBe(`${window.location.origin}/Leave-Calendar/?join=abc123`);
   });
 
   it('strips a bare "#" left behind by a previous login', () => {

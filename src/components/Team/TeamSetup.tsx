@@ -41,8 +41,8 @@ export function TeamSetup({ initialCode }: Props) {
         <p className={styles.subtitle}>Create a new team or join an existing one with an invite code.</p>
 
         <div className={styles.tabs}>
-          <button className={`${styles.tab} ${tab === 'create' ? styles.tabActive : ''}`} onClick={() => setTab('create')}>Create team</button>
-          <button className={`${styles.tab} ${tab === 'join' ? styles.tabActive : ''}`} onClick={() => setTab('join')}>Join team</button>
+          <button type="button" className={`${styles.tab} ${tab === 'create' ? styles.tabActive : ''}`} onClick={() => setTab('create')}>Create team</button>
+          <button type="button" className={`${styles.tab} ${tab === 'join' ? styles.tabActive : ''}`} onClick={() => setTab('join')}>Join team</button>
         </div>
 
         {tab === 'create' ? (

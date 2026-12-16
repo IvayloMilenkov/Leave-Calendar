@@ -8,19 +8,44 @@ export function LeaveCounter() {
 
   const used = Object.keys(state.leaveDays).filter(d => d.startsWith(`${viewYear}-`)).length;
   const remaining = totalAllowanceDays - used;
+  const progress = totalAllowanceDays > 0
+    ? Math.min(100, (used / totalAllowanceDays) * 100)
+    : used > 0 ? 100 : 0;
 
   return (
-    <div className={styles.counter}>
-      <Pill label="Total" value={totalAllowanceDays} mod={styles.neutral} />
-      <Pill label="Used" value={used} mod={styles.used} />
-      <Pill label="Remaining" value={remaining} mod={remaining < 0 ? styles.over : styles.remaining} />
+    <div className={styles.meter}>
+      <div className={styles.stats}>
+        <Stat value={totalAllowanceDays} label="Total" />
+        <Stat value={used} label="Used" tone="used" />
+        <Stat value={remaining} label="Remaining" tone={remaining < 0 ? 'over' : 'remaining'} />
+      </div>
+      <div
+        className={styles.track}
+        role="progressbar"
+        aria-label="Leave allowance used"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progress)}
+      >
+        <div
+          className={`${styles.fill} ${remaining < 0 ? styles.fillOver : ''}`}
+          style={{ width: `${progress}%` }}
+        />
+      </div>
     </div>
   );
 }
 
-function Pill({ label, value, mod }: { label: string; value: number; mod: string }) {
+function Stat({ value, label, tone }: { value: number; label: string; tone?: 'used' | 'remaining' | 'over' }) {
+  const toneClass = tone === 'used'
+    ? styles.used
+    : tone === 'remaining'
+      ? styles.remaining
+      : tone === 'over'
+        ? styles.over
+        : '';
   return (
-    <div className={`${styles.pill} ${mod}`}>
+    <div className={`${styles.stat} ${toneClass}`}>
       <span className={styles.value}>{value}</span>
       <span className={styles.label}>{label}</span>
     </div>

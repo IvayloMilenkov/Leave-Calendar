@@ -21,13 +21,20 @@ export function loadState(): AppState {
     for (const [k, v] of Object.entries(rawDays)) {
       if (v === 'planned' || v === 'approved') leaveDays[k] = v;
     }
+    const allowance = parsed.config?.totalAllowanceDays;
+    const config = typeof allowance === 'number' && Number.isFinite(allowance) && allowance >= 0
+      ? { totalAllowanceDays: allowance }
+      : defaultState.config;
+    const validYear = typeof savedUi.viewYear === 'number' && Number.isInteger(savedUi.viewYear);
+    const validMonth = typeof savedUi.viewMonth === 'number'
+      && Number.isInteger(savedUi.viewMonth) && savedUi.viewMonth >= 1 && savedUi.viewMonth <= 12;
     return {
-      config: parsed.config ?? defaultState.config,
+      config,
       leaveDays,
       ui: {
-        viewYear:  savedUi.viewYear  ?? defaultState.ui.viewYear,
-        viewMonth: savedUi.viewMonth ?? defaultState.ui.viewMonth,
-        viewMode:  savedUi.viewMode  ?? 'month',
+        viewYear:  validYear  ? savedUi.viewYear!  : defaultState.ui.viewYear,
+        viewMonth: validMonth ? savedUi.viewMonth! : defaultState.ui.viewMonth,
+        viewMode:  savedUi.viewMode === 'year' || savedUi.viewMode === 'month' ? savedUi.viewMode : 'month',
       },
     };
   } catch {
@@ -36,5 +43,9 @@ export function loadState(): AppState {
 }
 
 export function saveState(state: AppState): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore quota/private-mode storage failures; the app still works in memory.
+  }
 }

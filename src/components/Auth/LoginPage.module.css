@@ -9,7 +9,7 @@
 .card {
   background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 2.5rem 2rem;
   display: flex;
   flex-direction: column;
@@ -17,6 +17,27 @@
   gap: 1rem;
   max-width: 360px;
   width: 100%;
+  box-shadow:
+    0 20px 60px -30px rgba(15, 23, 42, 0.35),
+    0 2px 12px rgba(15, 23, 42, 0.06);
+  animation: cardIn var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 10px 24px -12px rgba(99, 102, 241, 0.65);
 }
 
 .title {
@@ -54,7 +75,7 @@
   color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: background 0.1s, color 0.1s;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .tab:hover { color: var(--color-text); }
@@ -62,7 +83,7 @@
 .tabActive {
   background: var(--color-card);
   color: var(--color-text);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
 }
 
 .form {
@@ -82,9 +103,13 @@
   font-family: inherit;
   outline: none;
   width: 100%;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
-.input:focus { border-color: var(--color-accent); }
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
 
 .submitBtn {
   padding: 0.65rem;
@@ -95,11 +120,13 @@
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.1s;
+  transition: background var(--dur-fast) ease, transform 100ms var(--ease-out), opacity 100ms ease;
   width: 100%;
   margin-top: 0.15rem;
 }
 
+.submitBtn:hover:not(:disabled) { background: #4338ca; }
+.submitBtn:active:not(:disabled) { transform: scale(0.98); }
 .submitBtn:disabled { opacity: 0.6; cursor: default; }
 
 .error {
@@ -137,12 +164,17 @@
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.12s;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, transform 100ms var(--ease-out);
   width: 100%;
   justify-content: center;
 }
 
-.googleBtn:hover { background: var(--color-hover); }
+.googleBtn:hover {
+  background: var(--color-hover);
+  border-color: var(--color-text-muted);
+}
+
+.googleBtn:active { transform: scale(0.98); }
 
 .linkBtn {
   background: none;

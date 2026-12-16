@@ -58,16 +58,19 @@ describe('isWeekend', () => {
 
 // ── isToday ───────────────────────────────────────────────────────────────────
 
+function toLocalDate(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 describe('isToday', () => {
   it('returns true for today', () => {
-    const today = new Date().toISOString().slice(0, 10);
-    expect(isToday(today)).toBe(true);
+    expect(isToday(toLocalDate(new Date()))).toBe(true);
   });
 
   it('returns false for yesterday', () => {
     const d = new Date();
     d.setDate(d.getDate() - 1);
-    expect(isToday(d.toISOString().slice(0, 10))).toBe(false);
+    expect(isToday(toLocalDate(d))).toBe(false);
   });
 });
 

@@ -20,6 +20,13 @@
 
   --color-holiday-bg: #fee2e2;
   --color-holiday-text: #b91c1c;
+
+  /* Motion tokens: transforms/opacity only, short and purposeful */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slide: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-zoom: 280ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -51,13 +58,24 @@
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  background: var(--color-bg);
   color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(900px 520px at 12% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(800px 500px at 102% 0%, rgba(236, 72, 153, 0.08), transparent 55%),
+    radial-gradient(900px 600px at 50% 112%, rgba(16, 185, 129, 0.08), transparent 60%);
+  background-attachment: fixed;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   min-height: 100vh;
   padding: 2rem 1rem;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 @media (max-width: 599px) {
@@ -66,7 +84,36 @@ body {
 
 button { font-family: inherit; }
 
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Hide native number spinners; AllowanceConfig renders its own arrows so they
+   look and behave the same in Safari, Chrome and Firefox. */
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
 input[type='number']::-webkit-inner-spin-button,
 input[type='number']::-webkit-outer-spin-button {
-  opacity: 1;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
